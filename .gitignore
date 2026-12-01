@@ -1,0 +1,31 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Tauri
+src-tauri/gen/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Local data and secrets: never commit identities or databases
+*.der
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+
+# Additional private key and certificate formats
+*.pem
+*.key
+*.p12
+*.pfx

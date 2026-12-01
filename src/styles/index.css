@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  font-size: 14px;
+  /* Desktop app feel: no accidental text selection of chrome, no rubber-banding. */
+  overscroll-behavior: none;
+}
+
+/* Light theme: invert the neutral tokens through utility overrides. */
+:root[data-theme="light"] body {
+  background: #f4f5f8;
+  color: #1a1d24;
+}
+:root[data-theme="light"] .bg-canvas { background: #f4f5f8; }
+:root[data-theme="light"] .bg-surface { background: #ffffff; }
+:root[data-theme="light"] .bg-raised { background: #eef0f5; }
+:root[data-theme="light"] .text-ink { color: #1a1d24; }
+:root[data-theme="light"] .text-ink-dim { color: #4b5160; }
+:root[data-theme="light"] .text-ink-faint { color: #7b8191; }
+:root[data-theme="light"] .border-line { border-color: rgba(0, 0, 0, 0.09); }
+
+::selection {
+  background: rgba(129, 140, 248, 0.35);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+input,
+textarea,
+select {
+  @apply outline-none;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}

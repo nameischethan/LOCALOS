@@ -1,0 +1,27 @@
+[package]
+name = "localos-core"
+version = "0.1.0"
+edition = "2021"
+description = "LOCAL OS core: discovery, pairing, transfer, clipboard, shares, local AI (Tauri-independent)"
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "fs", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+blake3 = "1"
+mdns-sd = "0.11"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rcgen = { version = "0.13", default-features = false, features = ["crypto", "ring"] }
+uuid = { version = "1", features = ["v4"] }
+thiserror = "1"
+if-addrs = "0.13"
+hostname = "0.4"
+log = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+pdf-extract = "0.7"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
